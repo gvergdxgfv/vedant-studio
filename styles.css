@@ -245,7 +245,15 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
 .hero h1 {
   font-family: var(--font-serif);
   font-size: clamp(46px, 6.2vw, 88px);
-  line-height: 0.95; letter-spacing: -0.025em; margin-bottom: 22px;
+  line-height: 1.03; letter-spacing: -0.025em; margin-bottom: 20px;
+  padding-bottom: 0.08em;
+  background: linear-gradient(180deg, #faf7f2 0%, #cdc6b9 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero h1 em {
+  padding-right: 0.06em;
+  background: linear-gradient(180deg, #f0cc8b 0%, #cf9844 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .hero-lead { max-width: 560px; font-size: 16.5px; color: #b6bcc6; margin-bottom: 28px; }
 .hero-lead strong { color: var(--bone); font-weight: 600; }
@@ -269,9 +277,10 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
 
 /* Hero Showcase Deck */
 .hero-deck {
-  background: #0d1015; border: 1px solid rgba(255,255,255,0.12);
+  background: linear-gradient(160deg, #11151d 0%, #0b0d12 100%);
+  border: 1px solid rgba(255,255,255,0.12);
   border-radius: 20px; padding: 16px;
-  box-shadow: 0 28px 80px rgba(0,0,0,0.52);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(217,168,91,0.08), 0 32px 88px rgba(0,0,0,0.58);
 }
 .deck-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; padding: 0 4px; }
 .deck-media {
@@ -314,7 +323,7 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
 @keyframes scrollX { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* Sections */
-.section { padding: 84px 0; position: relative; z-index: 1; }
+.section { padding: 90px 0; position: relative; z-index: 1; border-top: 1px solid rgba(255,255,255,0.05); }
 .sec-head {
   display: flex; justify-content: space-between; align-items: flex-end; gap: 28px;
   flex-wrap: wrap; margin-bottom: 34px;
@@ -325,16 +334,18 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
 
 /* Glass Card + Subtle Spotlight */
 .glass-card {
-  position: relative; background: var(--surface);
+  position: relative;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%);
   border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
-  overflow: hidden; transition: border-color 0.22s;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  overflow: hidden; transition: border-color 0.25s, transform 0.25s ease;
 }
 .glass-card::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(217,168,91,0.085), transparent 45%);
   opacity: 0; transition: opacity 0.25s;
 }
-.glass-card:hover { border-color: rgba(255,255,255,0.18); }
+.glass-card:hover { border-color: rgba(217,168,91,0.28); transform: translateY(-2px); }
 .glass-card:hover::before { opacity: 1; }
 
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
@@ -442,15 +453,23 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
 /* Engineering Bento */
 .work-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .work-card { padding: 0; display: flex; flex-direction: column; }
-.work-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.05fr 1fr; }
-.work-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.2fr; }
+.work-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.08fr 1fr; }
 .work-media { position: relative; overflow: hidden; background: #0c0e12; min-height: 260px; }
-.work-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-.playstore-frame { background: #fff; }
-.playstore-frame img { object-position: left top; }
-.game-media img { object-position: center; transform: scale(1.04); }
-.work-card:hover .game-media img { transform: scale(1.08); }
-.work-card:hover .playstore-frame img { transform: scale(1.03); }
+.work-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease, filter 0.4s ease; }
+.playstore-frame {
+  padding: 20px;
+  background: linear-gradient(145deg, #161a22 0%, #0c0e13 100%);
+  border-right: 1px solid var(--line);
+  display: flex; align-items: center;
+}
+.playstore-frame img {
+  object-position: left top;
+  border-radius: 11px;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 20px 44px rgba(0,0,0,0.48);
+  filter: brightness(0.92) contrast(1.03);
+}
+.work-card:hover .playstore-frame img { transform: scale(1.02); filter: brightness(0.99) contrast(1.02); }
 
 /* Pure-CSS Schematics (0KB images!) */
 .mini-terminal {
@@ -509,8 +528,12 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
 }
 .bim-tile.hidden-extra { display: none; }
 .bim-tile:hover { transform: translateY(-3px); border-color: var(--line-hover); }
-.bim-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
-.bim-tile:hover img { transform: scale(1.06); }
+.bim-tile img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(0.82) contrast(1.04);
+  transition: transform 0.45s ease, filter 0.35s ease;
+}
+.bim-tile:hover img { transform: scale(1.05); filter: saturate(1.04) contrast(1.02); }
 .bim-tile span {
   position: absolute; bottom: 9px; left: 9px; font-family: var(--font-mono); font-size: 10px;
   padding: 3px 8px; border-radius: 999px;
@@ -549,7 +572,10 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
 .track-art {
   width: 72px; height: 72px; border-radius: 10px; object-fit: cover; flex-shrink: 0;
   border: 1px solid rgba(255,255,255,0.12);
+  filter: saturate(0.84) brightness(0.92);
+  transition: filter 0.25s ease, transform 0.25s ease;
 }
+.track-card:hover .track-art { filter: saturate(1) brightness(1); transform: scale(1.03); }
 .track-info { min-width: 0; flex: 1; }
 .track-info .mono-tag { font-size: 9.5px; }
 .track-info strong { display: block; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 2px 0; }
@@ -720,7 +746,8 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
 @media (max-width: 1080px) {
   .nav-pill { display: none; }
   .menu-btn { display: inline-flex; }
-  .hero-grid, .work-featured, .work-wide, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .hero-grid, .work-featured, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .playstore-frame { border-right: none; border-bottom: 1px solid var(--line); }
   .lab-tabs, .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .audio-grid { grid-template-columns: 1fr; }

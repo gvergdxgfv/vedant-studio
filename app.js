@@ -77,7 +77,7 @@ const TRACKS = [
   { id: "76AaAgxSFTiHluQxF7vp16", title: "Purple City", tag: "TRACK 03 · SPOTIFY", art: "./assets/track-purplecity.webp" }
 ];
 
-const TOOLS_CODE = ["Python", "JavaScript", "C#", "Flutter", "React / Next.js", "Unity 3D", "SQL", "FFmpeg", "Gen AI & Bots"];
+const TOOLS_CODE = ["Python", "JavaScript", "HTML / CSS", "C#", "Flutter", "React / Next.js", "SQL", "FFmpeg", "Gen AI & Bots"];
 const TOOLS_MEDIA = ["Revit", "AutoCAD", "Twinmotion", "Premiere Pro", "After Effects", "FL Studio", "InDesign .jsx"];
 
 // Toast helper
