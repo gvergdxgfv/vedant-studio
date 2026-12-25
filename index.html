@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedant Tiwari — Creative Technologist, Civil Engineer &amp; Founder of CivilSathi</title>
+  <meta name="description" content="Portfolio of Vedant Tiwari — B.Tech Civil Engineering at NIT Hamirpur, Founder of CivilSathi, web builder, 3D BIM visualizer, automation engineer, and music producer (prodbyeviloid)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aura aura-1"></div>
+    <div class="aura aura-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">VEDANT TIWARI</span>
+      </a>
+      <nav class="nav-pill" aria-label="Primary">
+        <a href="#lab">Live Lab</a>
+        <a href="#work">Engineering</a>
+        <a href="#bim">3D BIM</a>
+        <a href="#audio">Audio</a>
+        <a href="#services">Services</a>
+        <a href="#about">Profile</a>
+      </nav>
+      <div class="header-cta">
+        <a href="#contact" class="btn btn-gold btn-sm">Start a Project</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="#lab">Live Websites Lab</a>
+      <a href="#work">Engineering &amp; SaaS</a>
+      <a href="#bim">3D BIM Gallery</a>
+      <a href="#audio">Sound &amp; Music</a>
+      <a href="#services">Services</a>
+      <a href="#about">Skills &amp; Timeline</a>
+      <a href="#contact" class="btn btn-gold">Start a Project</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-status">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>NIT Hamirpur &rsquo;27 &middot; B.Tech Civil &middot; Available for Select Projects</span>
+        </div>
+
+        <h1>
+          Engineering structure,<br />
+          crafting <em>digital worlds.</em>
+        </h1>
+
+        <p class="hero-lead">
+          I&rsquo;m <strong>Vedant Tiwari</strong> — Creative Technologist and Founder of <strong>CivilSathi</strong>. I build high-converting concept websites, Play Store SaaS products, 3D BIM architectural renders, automated video pipelines, and original sound design.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#lab" class="btn btn-gold">Launch Live Websites Lab</a>
+          <a href="#contact" class="btn btn-ghost">Book a Brief</a>
+        </div>
+
+        <div class="hero-strip">
+          <div class="hs-item">
+            <span class="mono-k">01</span>
+            <div><strong>4 Live Web Concepts</strong><small>Real estate &amp; builder demos</small></div>
+          </div>
+          <div class="hs-item">
+            <span class="mono-k">02</span>
+            <div><strong>CivilSathi SaaS</strong><small>Published on Google Play</small></div>
+          </div>
+          <div class="hs-item">
+            <span class="mono-k">03</span>
+            <div><strong>16 BIM &amp; 3D Renders</strong><small>Revit &amp; Twinmotion showcase</small></div>
+          </div>
+          <div class="hs-item">
+            <span class="mono-k">04</span>
+            <div><strong>prodbyeviloid Audio</strong><small>3 Spotify tracks &middot; Automation</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discipline Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Real Estate Web Funnels</span><i class="sep">✦</i>
+        <span>CivilSathi Construction SaaS</span><i class="sep">✦</i>
+        <span>Revit &amp; Twinmotion 3D</span><i class="sep">✦</i>
+        <span>FFmpeg Auto-Reel Pipelines</span><i class="sep">✦</i>
+        <span>Unity 3D Game Dev</span><i class="sep">✦</i>
+        <span>Sound Design &amp; Mixing</span><i class="sep">✦</i>
+        <span>Real Estate Web Funnels</span><i class="sep">✦</i>
+        <span>CivilSathi Construction SaaS</span><i class="sep">✦</i>
+        <span>Revit &amp; Twinmotion 3D</span><i class="sep">✦</i>
+        <span>FFmpeg Auto-Reel Pipelines</span><i class="sep">✦</i>
+        <span>Unity 3D Game Dev</span><i class="sep">✦</i>
+        <span>Sound Design &amp; Mixing</span><i class="sep">✦</i>
+      </div>
+    </div>
+
+    <!-- Interactive Live Websites Lab -->
+    <section class="section" id="lab">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="eyebrow">Interactive Showcase · Concept Builds</span>
+            <h2>Live Websites <em>Lab.</em></h2>
+          </div>
+          <p class="sec-copy">Four distinct, GitHub Pages–hosted concept websites built for real estate developers, civil contractors, and hill-villa brands. Switch sites and test Desktop / Mobile layouts right here.</p>
+        </div>
+
+        <div class="lab-tabs reveal" id="labTabs" role="tablist" aria-label="Live concept websites"></div>
+
+        <div class="browser-shell reveal">
+          <div class="browser-bar">
+            <div class="b-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="b-url">
+              <span class="b-lock" aria-hidden="true">●</span>
+              <span id="labUrlText">https://gvergdxgfv.github.io/aurelia-estates-concept/</span>
+            </div>
+            <div class="b-controls">
+              <button class="vp-btn active" data-vp="desktop" type="button" title="Desktop preview">Desktop</button>
+              <button class="vp-btn" data-vp="tablet" type="button" title="Tablet preview">768px</button>
+              <button class="vp-btn" data-vp="mobile" type="button" title="Mobile preview">390px</button>
+              <button class="vp-btn" id="labReload" type="button" title="Reload iframe">↻</button>
+              <a class="vp-open" id="labOpenLink" href="https://gvergdxgfv.github.io/aurelia-estates-concept/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            </div>
+          </div>
+
+          <div class="browser-stage" id="browserStage">
+            <div class="iframe-wrap" id="iframeWrap">
+              <div class="iframe-loader" id="iframeLoader">
+                <span class="spinner"></span>
+                <span>Loading live GitHub Pages preview…</span>
+              </div>
+              <iframe id="labIframe" title="Live website preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+
+          <div class="browser-meta">
+            <div>
+              <strong id="labTitle">Aurelia Estates Concept</strong>
+              <p id="labDesc"></p>
+            </div>
+            <div class="lab-tags" id="labTags"></div>
+          </div>
+        </div>
+        <p class="lab-disclaimer">All four sites above are clearly labeled <strong>fictional concept demos</strong> built to demonstrate UX, interactive tools, and conversion craft for client pitches.</p>
+      </div>
+    </section>
+
+    <!-- Engineering & Product Work -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="eyebrow">Shipped Products &amp; Open Repositories</span>
+            <h2>Selected <em>Engineering.</em></h2>
+          </div>
+          <p class="sec-copy">Real software, automation scripts, and interactive builds shipped across Google Play, GitHub, and itch.io.</p>
+        </div>
+
+        <div class="work-bento">
+          <!-- CivilSathi Featured -->
+          <article class="glass-card work-card work-featured reveal">
+            <div class="work-media playstore-frame">
+              <img src="./assets/civilsathi_preview.png" alt="CivilSathi: Site Manager app listing on Google Play" loading="lazy" />
+            </div>
+            <div class="work-body">
+              <div class="work-top">
+                <span class="mono-tag gold">SAAS · FOUNDER (2025–PRESENT)</span>
+                <span class="status-pill">Live on Google Play</span>
+              </div>
+              <h3>CivilSathi — Site Manager</h3>
+              <p>A construction management platform built to solve real site pain: crew attendance tracking, one-click automated PDF wage &amp; material reports, and real-time Telegram alerts for site supervisors.</p>
+              <div class="chip-row">
+                <span>Flutter</span><span>PDF Engine</span><span>Telegram Alerts</span><span>Construction Tech</span>
+              </div>
+              <div class="card-links">
+                <a href="https://play.google.com/store/apps/details?id=com.buildit.buildit_flutter&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="link-arrow">View on Google Play ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Auto-Reel & Music Pipeline -->
+          <article class="glass-card work-card reveal">
+            <div class="work-body">
+              <div class="work-top">
+                <span class="mono-tag gold">AUTOMATION · PYTHON</span>
+                <span class="status-pill muted-pill">Public Repo</span>
+              </div>
+              <h3>Auto-Reel &amp; Music Pipeline</h3>
+              <p>End-to-end content automation suite (<code>prodbyeviloid</code>): FFmpeg cinematic video assembler, reactive audio visualizers, Telegram bot control, and standalone Instagram / YouTube upload workflows.</p>
+              <div class="chip-row">
+                <span>Python</span><span>FFmpeg</span><span>Telegram Bot</span><span>Media Automation</span>
+              </div>
+              <div class="card-links">
+                <a href="https://github.com/gvergdxgfv/prodbyeviloid" target="_blank" rel="noopener noreferrer" class="link-arrow">Explore on GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Antigravity Book Generator -->
+          <article class="glass-card work-card reveal">
+            <div class="work-body">
+              <div class="work-top">
+                <span class="mono-tag gold">TOOLING · JS &amp; PYTHON</span>
+                <span class="status-pill muted-pill">Public Repo</span>
+              </div>
+              <h3>Word → InDesign Book Generator</h3>
+              <p>Automated publishing workflow that parses structured <code>.docx</code> manuscripts into JSON and image manifests via Python, then populates Adobe InDesign templates automatically with ExtendScript (<code>.jsx</code>).</p>
+              <div class="chip-row">
+                <span>Python</span><span>ExtendScript .jsx</span><span>Adobe InDesign</span><span>Doc Automation</span>
+              </div>
+              <div class="card-links">
+                <a href="https://github.com/gvergdxgfv/Word_to_indesign_converter" target="_blank" rel="noopener noreferrer" class="link-arrow">Explore on GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ChittiTheGame -->
+          <article class="glass-card work-card work-wide reveal">
+            <div class="work-media game-media">
+              <img src="https://img.itch.zone/aW1nLzI1MDQwNjI2LnBuZw==/original/Q2QPtQ.png" alt="ChittiTheGame third-person 3D fighter cover art" loading="lazy" />
+            </div>
+            <div class="work-body">
+              <div class="work-top">
+                <span class="mono-tag gold">GAME DEV · UNITY 3D</span>
+                <span class="status-pill muted-pill">Playable Build</span>
+              </div>
+              <h3>ChittiTheGame — 3D Fighter</h3>
+              <p>A third-person combat fighter developed in Unity featuring custom character rigging, fluid combat animations, C# state scripting, and sculpted arena lighting.</p>
+              <div class="chip-row">
+                <span>Unity 3D</span><span>C# Scripting</span><span>Model Rigging</span><span>Animation</span>
+              </div>
+              <div class="card-links">
+                <a href="https://eviloid.itch.io/chittithegame" target="_blank" rel="noopener noreferrer" class="link-arrow">Play on itch.io ↗</a>
+                <a href="https://youtu.be/5s3cROiRvlc" target="_blank" rel="noopener noreferrer" class="link-arrow secondary">Watch Gameplay ↗</a>
+                <a href="https://github.com/gvergdxgfv/ChittiTheGame" target="_blank" rel="noopener noreferrer" class="link-arrow secondary">Repo ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D BIM & Architecture Gallery -->
+    <section class="section" id="bim">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="eyebrow">Revit · AutoCAD · Twinmotion</span>
+            <h2>3D BIM &amp; <em>Visualization.</em></h2>
+          </div>
+          <p class="sec-copy">Architectural renders and BIM visualizations from my Behance portfolio. Click any plate to inspect fullscreen with keyboard navigation (<code>←</code> <code>→</code> <code>Esc</code>).</p>
+        </div>
+
+        <div class="bim-grid" id="bimGrid"></div>
+
+        <div class="bim-actions reveal">
+          <button type="button" class="btn btn-ghost" id="bimExpandBtn">Show All 16 Renders</button>
+          <a href="https://www.behance.net/gallery/242312179/Architecture-portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-outline-subtle">Full Gallery on Behance ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sound Design & Music Vault -->
+    <section class="section" id="audio">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="eyebrow">prodbyeviloid · FL Studio</span>
+            <h2>Sound Design &amp; <em>Music Vault.</em></h2>
+          </div>
+          <p class="sec-copy">Original instrumentals, mixing, and soundscapes across Trap, Hip-Hop, Electronic, and R&amp;B — directly useful for high-retention reels, ads, and brand films.</p>
+        </div>
+
+        <div class="glass-card audio-shell reveal">
+          <div class="audio-head">
+            <div class="audio-id">
+              <div class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div>
+                <strong>prodbyeviloid</strong>
+                <small>Original Releases &middot; Mixing &amp; Mastering</small>
+              </div>
+            </div>
+            <a href="https://www.instagram.com/prodbyeviloid" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">@prodbyeviloid ↗</a>
+          </div>
+          <div class="spotify-grid" id="spotifyGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="eyebrow">How We Can Work Together</span>
+            <h2>Services &amp; <em>Capabilities.</em></h2>
+          </div>
+          <p class="sec-copy">Built specifically for real estate developers, civil contractors, founders, and creators who want speed, taste, and technical execution under one roof.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="glass-card svc-card reveal">
+            <span class="svc-num">01</span>
+            <h3>Websites &amp; Lead Funnels</h3>
+            <p>Custom mobile-first landing pages, interactive calculators, plot matrices, and GitHub Pages / Vercel deployments designed to convert inquiries.</p>
+            <span class="svc-meta">Concept → Live Deployment</span>
+          </article>
+          <article class="glass-card svc-card reveal">
+            <span class="svc-num">02</span>
+            <h3>Reels &amp; Sound Design</h3>
+            <p>High-retention vertical videos combining Premiere Pro / AE edits, cinematic pacing, voiceovers, and custom mixed sound beds.</p>
+            <span class="svc-meta">Editing + Original Audio</span>
+          </article>
+          <article class="glass-card svc-card reveal">
+            <span class="svc-num">03</span>
+            <h3>3D Elevations &amp; BIM</h3>
+            <p>Exterior renders, walkthroughs, and sustainable design models built in Revit, AutoCAD, and Twinmotion.</p>
+            <span class="svc-meta">Visualization &amp; Modeling</span>
+          </article>
+          <article class="glass-card svc-card reveal">
+            <span class="svc-num">04</span>
+            <h3>AI &amp; Workflow Automation</h3>
+            <p>Python / FFmpeg batch pipelines, Telegram notification bots, document converters, and repeatable content engines.</p>
+            <span class="svc-meta">Custom Tooling &amp; Bots</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Timeline -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="glass-card reveal">
+          <span class="eyebrow">Technical Stack</span>
+          <h3 class="card-h">Tools &amp; Proficiency</h3>
+          <div class="skill-group">
+            <span class="sg-label">Engineering &amp; Code</span>
+            <div class="skill-bars" id="skillsCode"></div>
+          </div>
+          <div class="skill-group">
+            <span class="sg-label">Architecture, 3D &amp; Media</span>
+            <div class="skill-bars" id="skillsMedia"></div>
+          </div>
+        </div>
+
+        <div class="glass-card reveal">
+          <span class="eyebrow">Background</span>
+          <h3 class="card-h">Journey &amp; Education</h3>
+          <div class="journey-list">
+            <article class="j-item">
+              <span class="mono-tag gold">2025 – PRESENT</span>
+              <h4>Founder &middot; CivilSathi</h4>
+              <p>Construction management SaaS on Google Play — attendance tracking, automated PDF reports, user acquisition &amp; full-stack delivery.</p>
+            </article>
+            <article class="j-item">
+              <span class="mono-tag gold">2023 – 2027</span>
+              <h4>NIT Hamirpur &middot; B.Tech Civil Engineering</h4>
+              <p>Focused on BIM, CAD, structural understanding, and sustainable design — bridging civil engineering with modern software.</p>
+            </article>
+            <article class="j-item">
+              <span class="mono-tag">2010 – 2023</span>
+              <h4>Jawaharlal Nehru School</h4>
+              <p>Academic foundation: 91% in Class 10th, 82% in Class 12th.</p>
+            </article>
+          </div>
+          <div class="social-pills">
+            <a href="https://github.com/gvergdxgfv" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/vedant-tiwari-3104ba262/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://www.behance.net/gallery/242312179/Architecture-portfolio" target="_blank" rel="noopener noreferrer">Behance ↗</a>
+            <a href="https://evlhacks.blogspot.com/" target="_blank" rel="noopener noreferrer">Blog ↗</a>
+            <a href="https://eviloid.itch.io/chittithegame" target="_blank" rel="noopener noreferrer">itch.io ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Project Brief Builder -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="eyebrow">Direct Collaboration</span>
+          <h2>Let&rsquo;s build something <em>unforgettable.</em></h2>
+          <p class="sec-copy">Pick a service scope, add a quick note, and either copy the formatted brief for WhatsApp/DM or launch an email straight to my inbox.</p>
+          <div class="direct-box">
+            <span class="mono-tag">DIRECT EMAIL</span>
+            <a href="mailto:vannyapeehu@gmail.com" class="email-link">vannyapeehu@gmail.com</a>
+            <div class="direct-links">
+              <a href="https://www.linkedin.com/in/vedant-tiwari-3104ba262/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <span>&middot;</span>
+              <a href="https://github.com/gvergdxgfv" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span>&middot;</span>
+              <a href="https://www.instagram.com/prodbyeviloid" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="glass-card brief-form reveal" id="briefForm" novalidate>
+          <div>
+            <span class="field-label">What are we building?</span>
+            <div class="scope-pills" id="scopePills">
+              <button type="button" class="scope-btn active" data-scope="Website / Landing Page">Website</button>
+              <button type="button" class="scope-btn" data-scope="Reels + Sound Design">Reels &amp; Audio</button>
+              <button type="button" class="scope-btn" data-scope="3D Elevation / BIM Render">3D / BIM</button>
+              <button type="button" class="scope-btn" data-scope="AI / Python Automation">Automation</button>
+            </div>
+          </div>
+          <div class="bf-row">
+            <label class="bf-field">
+              <span>Your Name *</span>
+              <input type="text" id="bName" class="input" placeholder="e.g. Vikram Sharma" required />
+            </label>
+            <label class="bf-field">
+              <span>Email or WhatsApp *</span>
+              <input type="text" id="bContact" class="input" placeholder="+91 / email@domain.com" required />
+            </label>
+          </div>
+          <div class="bf-row">
+            <label class="bf-field">
+              <span>Timeline</span>
+              <select id="bTimeline" class="input">
+                <option value="ASAP (This Week)">ASAP (This Week)</option>
+                <option value="2–3 Weeks">2–3 Weeks</option>
+                <option value="Flexible / Exploring">Flexible / Exploring</option>
+              </select>
+            </label>
+            <label class="bf-field">
+              <span>Reference / Brand</span>
+              <input type="text" id="bBrand" class="input" placeholder="Company or project name" />
+            </label>
+          </div>
+          <label class="bf-field">
+            <span>Project Details</span>
+            <textarea id="bNote" class="input" rows="3" placeholder="Tell me what you need built, pitched, or automated…"></textarea>
+          </label>
+          <div class="bf-actions">
+            <button type="button" class="btn btn-gold" id="copyBriefBtn">Copy Formatted Brief</button>
+            <button type="submit" class="btn btn-ghost">Send via Email ↗</button>
+          </div>
+          <p class="bf-status" id="bfStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>VEDANT TIWARI</strong>
+        <p>Built on vanilla HTML, CSS &amp; JS — zero bloat, hosted on GitHub Pages. Real estate showcases inside the Live Lab are fictional concept demos.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://portfolio-phi-henna-74.vercel.app" target="_blank" rel="noopener noreferrer">Legacy Next.js Archive ↗</a>
+        <a href="https://github.com/gvergdxgfv" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for 3D BIM Gallery -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="3D BIM image viewer" hidden>
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close viewer">×</button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image">‹</button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="" alt="Full-size architectural BIM render" />
+      <figcaption>
+        <span id="lbCounter">01 / 16</span>
+        <a href="https://www.behance.net/gallery/242312179/Architecture-portfolio" target="_blank" rel="noopener noreferrer">View on Behance ↗</a>
+      </figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next image">›</button>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
