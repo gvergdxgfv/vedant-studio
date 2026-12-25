@@ -42,13 +42,17 @@
 
   <!-- Header -->
   <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
+    <div class="header-dock">
       <a href="#top" class="brand" aria-label="Vedant Tiwari Home">
-        <span class="brand-mark" aria-hidden="true">VT</span>
-        <span class="brand-name">VEDANT TIWARI</span>
+        <span class="brand-mark" aria-hidden="true">VT<i class="brand-live"></i></span>
+        <span class="brand-text">
+          <span class="brand-name">VEDANT TIWARI</span>
+          <small class="brand-sub">STUDIO &middot; INDIA</small>
+        </span>
       </a>
 
-      <nav class="nav-pill" aria-label="Primary">
+      <nav class="nav-pill" id="navPill" aria-label="Primary">
+        <span class="nav-slider" id="navSlider" aria-hidden="true"></span>
         <a href="#lab">Live Lab</a>
         <a href="#work">Engineering</a>
         <a href="#bim">3D BIM</a>
@@ -59,10 +63,10 @@
 
       <div class="header-cta">
         <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open quick jump menu">
-          <span>Jump</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <kbd>⌘K</kbd>
         </button>
-        <a href="#contact" class="btn btn-gold btn-sm">Start a Project</a>
+        <a href="#contact" class="btn btn-gold btn-sm header-btn">Start a Project <span class="btn-arr" aria-hidden="true">↗</span></a>
         <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span>
         </button>

@@ -122,14 +122,17 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 20000);
 
-// Scroll progress hairline (passive + rAF)
+// Scroll progress hairline + compact dock state (passive + rAF)
+const siteHeader = document.getElementById("siteHeader");
 const progressBar = document.getElementById("scrollProgress");
 let ticking = false;
 window.addEventListener("scroll", () => {
   if (!ticking) {
     requestAnimationFrame(() => {
+      const y = window.scrollY;
       const h = document.documentElement.scrollHeight - window.innerHeight;
-      progressBar.style.transform = `scaleX(${h > 0 ? Math.min(1, window.scrollY / h) : 0})`;
+      progressBar.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`;
+      siteHeader.classList.toggle("scrolled", y > 36);
       ticking = false;
     });
     ticking = true;
@@ -166,15 +169,38 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.08 });
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
+const navPill = document.getElementById("navPill");
+const navSlider = document.getElementById("navSlider");
 const navLinks = Array.from(document.querySelectorAll(".nav-pill a"));
+let activeNavLink = null;
+
+function moveNavSlider(target) {
+  if (!target || !navSlider || navPill.offsetParent === null) {
+    if (navSlider) navSlider.style.opacity = "0";
+    return;
+  }
+  navSlider.style.width = `${target.offsetWidth}px`;
+  navSlider.style.transform = `translateX(${target.offsetLeft}px)`;
+  navSlider.style.opacity = "1";
+}
+
+navLinks.forEach((link) => {
+  link.addEventListener("mouseenter", () => moveNavSlider(link));
+  link.addEventListener("focus", () => moveNavSlider(link));
+});
+navPill.addEventListener("mouseleave", () => moveNavSlider(activeNavLink));
+window.addEventListener("resize", () => moveNavSlider(activeNavLink), { passive: true });
+
 const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
 const spy = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
-      navLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === `#${entry.target.id}`));
+      activeNavLink = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`) || null;
+      navLinks.forEach((l) => l.classList.toggle("active", l === activeNavLink));
+      moveNavSlider(activeNavLink);
     }
   });
-}, { rootMargin: "-40% 0px -50% 0px" });
+}, { rootMargin: "-35% 0px -55% 0px" });
 sections.forEach((s) => spy.observe(s));
 
 // Hero Showcase Deck switcher (instant WebP swap)
