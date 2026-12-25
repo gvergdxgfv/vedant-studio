@@ -250,13 +250,22 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
 .hero-lead { max-width: 560px; font-size: 16.5px; color: #b6bcc6; margin-bottom: 28px; }
 .hero-lead strong { color: var(--bone); font-weight: 600; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
-.hero-meta-row {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+.hero-routes {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
   padding-top: 20px; border-top: 1px solid var(--line);
-  font-size: 12.5px; color: var(--muted);
 }
-.hero-meta-row strong { color: var(--gold); font-family: var(--font-mono); font-size: 13px; margin-right: 3px; }
-.hero-meta-row i { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.22); }
+.hero-routes .mono-tag { font-size: 10px; margin-right: 4px; color: var(--muted); }
+.hero-routes a {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 500; color: #d5d9e0;
+  background: rgba(255,255,255,0.035); border: 1px solid var(--line);
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+  white-space: nowrap;
+}
+.hero-routes a span { color: var(--gold); font-size: 11px; transition: transform 0.18s; }
+.hero-routes a:hover { border-color: rgba(217,168,91,0.45); background: var(--gold-soft); color: var(--bone); }
+.hero-routes a:hover span { transform: translateY(2px); }
 
 /* Hero Showcase Deck */
 .hero-deck {
@@ -561,18 +570,25 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
 .svc-card p { font-size: 13.5px; color: var(--muted); flex: 1; margin-bottom: 16px; }
 .svc-meta { font-family: var(--font-mono); font-size: 10.5px; color: #c7cbd2; padding-top: 11px; border-top: 1px solid var(--line); }
 
-/* About / Skills */
-.about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
-.card-h { font-family: var(--font-serif); font-size: 31px; margin-bottom: 16px; }
-.skill-group { margin-bottom: 20px; }
-.skill-group:last-child { margin-bottom: 0; }
-.sg-label { display: block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 11px; }
-.skill-bars { display: grid; gap: 10px; }
-.sb-row { display: grid; gap: 4px; }
-.sb-top { display: flex; justify-content: space-between; font-size: 13px; }
-.sb-top span:last-child { font-family: var(--font-mono); font-size: 11.5px; color: var(--gold); }
-.sb-track { height: 5px; border-radius: 999px; background: rgba(255,255,255,0.07); overflow: hidden; }
-.sb-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #a87c36, var(--gold)); }
+/* About / Process & Toolkit */
+.about-grid { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 18px; }
+.card-h { font-family: var(--font-serif); font-size: 31px; margin-bottom: 18px; }
+.process-list { list-style: none; display: grid; gap: 14px; margin-bottom: 22px; }
+.process-list li {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 13px 15px; border-radius: 12px;
+  background: rgba(255,255,255,0.028); border: 1px solid var(--line);
+}
+.p-idx {
+  font-family: var(--font-mono); font-size: 11px; color: var(--gold);
+  background: rgba(217,168,91,0.12); border: 1px solid rgba(217,168,91,0.3);
+  border-radius: 7px; padding: 3px 7px; flex-shrink: 0; margin-top: 2px;
+}
+.process-list strong { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 2px; }
+.process-list p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.toolkit-groups { display: grid; gap: 14px; padding-top: 16px; border-top: 1px solid var(--line); }
+.toolkit-row .chip-row { margin-bottom: 0; }
+.sg-label { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
 
 .journey-list { display: grid; gap: 18px; margin-bottom: 22px; }
 .j-item { padding-left: 16px; border-left: 1px solid rgba(217,168,91,0.38); }

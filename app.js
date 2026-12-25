@@ -77,13 +77,8 @@ const TRACKS = [
   { id: "76AaAgxSFTiHluQxF7vp16", title: "Purple City", tag: "TRACK 03 · SPOTIFY", art: "./assets/track-purplecity.webp" }
 ];
 
-const SKILLS_CODE = [
-  ["C#", 85], ["Python", 80], ["Gen AI & Automation", 80], ["JavaScript", 75],
-  ["SQL", 75], ["Flutter / App Dev", 70], ["Unity / Game Dev", 65], ["React / Next.js", 60]
-];
-const SKILLS_MEDIA = [
-  ["FL Studio", 95], ["Revit / AutoCAD", 90], ["Music Prod / Mixing", 90], ["Twinmotion", 85], ["Premiere Pro / AE", 80]
-];
+const TOOLS_CODE = ["Python", "JavaScript", "C#", "Flutter", "React / Next.js", "Unity 3D", "SQL", "FFmpeg", "Gen AI & Bots"];
+const TOOLS_MEDIA = ["Revit", "AutoCAD", "Twinmotion", "Premiere Pro", "After Effects", "FL Studio", "InDesign .jsx"];
 
 // Toast helper
 const toastEl = document.getElementById("toast");
@@ -383,17 +378,12 @@ audioGrid.querySelectorAll(".track-play").forEach((btn) => {
   });
 });
 
-// Skills bars
-function renderSkills(id, items) {
-  document.getElementById(id).innerHTML = items.map(([name, pct]) => `
-    <div class="sb-row">
-      <div class="sb-top"><span>${name}</span><span>${pct}%</span></div>
-      <div class="sb-track"><div class="sb-fill" style="width:${pct}%"></div></div>
-    </div>`
-  ).join("");
+// Grouped real toolkit chips (zero arbitrary % bars)
+function renderTools(id, items) {
+  document.getElementById(id).innerHTML = items.map((name) => `<span>${name}</span>`).join("");
 }
-renderSkills("skillsCode", SKILLS_CODE);
-renderSkills("skillsMedia", SKILLS_MEDIA);
+renderTools("toolsCode", TOOLS_CODE);
+renderTools("toolsMedia", TOOLS_MEDIA);
 
 // Project Brief Builder
 let selectedScope = "Website / Landing Page";
