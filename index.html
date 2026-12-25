@@ -3,27 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07080a" />
   <title>Vedant Tiwari — Creative Technologist, Civil Engineer &amp; Founder of CivilSathi</title>
-  <meta name="description" content="Portfolio of Vedant Tiwari — B.Tech Civil Engineering at NIT Hamirpur, Founder of CivilSathi, web builder, 3D BIM visualizer, automation engineer, and music producer (prodbyeviloid)." />
+  <meta name="description" content="Portfolio of Vedant Tiwari — B.Tech Civil Engineering at NIT Hamirpur, Founder of CivilSathi, high-converting web builder, 3D BIM visualizer, automation engineer, and music producer (prodbyeviloid)." />
+
+  <!-- Open Graph / Social Share Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gvergdxgfv.github.io/vedant-studio/" />
+  <meta property="og:title" content="Vedant Tiwari — Creative Technologist &amp; Founder of CivilSathi" />
+  <meta property="og:description" content="4 live real estate concept websites, CivilSathi SaaS on Google Play, 16 BIM renders, Python/FFmpeg automation &amp; original sound design." />
+  <meta property="og:image" content="https://gvergdxgfv.github.io/vedant-studio/assets/demo-monolith.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vedant Tiwari — Creative Technologist" />
+  <meta name="twitter:description" content="Engineering structure, crafting digital worlds. Live Websites Lab, CivilSathi, 3D BIM &amp; prodbyeviloid Audio." />
+  <meta name="twitter:image" content="https://gvergdxgfv.github.io/vedant-studio/assets/demo-monolith.webp" />
+
+  <!-- Inline SVG Favicon (0 extra requests) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080a'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23d9a85b' stroke-opacity='0.55' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23d9a85b' font-family='Georgia,serif' font-style='italic' font-size='28'%3EVT%3C/text%3E%3C/svg%3E" />
+
+  <!-- Preload single LCP hero poster -->
+  <link rel="preload" as="image" type="image/webp" href="./assets/demo-monolith.webp" fetchpriority="high" />
+
+  <!-- Trimmed Google Fonts with swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <!-- Scroll progress hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Zero-blur GPU-cheap atmospheric background + subtle film grain -->
   <div class="ambient-bg" aria-hidden="true">
-    <div class="aura aura-1"></div>
-    <div class="aura aura-2"></div>
     <div class="grid-overlay"></div>
+    <div class="grain-overlay"></div>
   </div>
 
-  <!-- Navigation -->
+  <!-- Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#top" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
+      <a href="#top" class="brand" aria-label="Vedant Tiwari Home">
+        <span class="brand-mark" aria-hidden="true">VT</span>
         <span class="brand-name">VEDANT TIWARI</span>
       </a>
+
       <nav class="nav-pill" aria-label="Primary">
         <a href="#lab">Live Lab</a>
         <a href="#work">Engineering</a>
@@ -32,13 +56,19 @@
         <a href="#services">Services</a>
         <a href="#about">Profile</a>
       </nav>
+
       <div class="header-cta">
+        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open quick jump menu">
+          <span>Jump</span>
+          <kbd>⌘K</kbd>
+        </button>
         <a href="#contact" class="btn btn-gold btn-sm">Start a Project</a>
         <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span>
         </button>
       </div>
     </div>
+
     <div class="nav-mobile" id="navMobile">
       <a href="#lab">Live Websites Lab</a>
       <a href="#work">Engineering &amp; SaaS</a>
@@ -46,55 +76,78 @@
       <a href="#audio">Sound &amp; Music</a>
       <a href="#services">Services</a>
       <a href="#about">Skills &amp; Timeline</a>
+      <button type="button" class="btn btn-ghost" id="cmdTriggerMobile">Quick Jump (⌘K)</button>
       <a href="#contact" class="btn btn-gold">Start a Project</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- Hero: 2-Column Editorial + Lightweight Concept Deck -->
     <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-status">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>NIT Hamirpur &rsquo;27 &middot; B.Tech Civil &middot; Available for Select Projects</span>
-        </div>
-
-        <h1>
-          Engineering structure,<br />
-          crafting <em>digital worlds.</em>
-        </h1>
-
-        <p class="hero-lead">
-          I&rsquo;m <strong>Vedant Tiwari</strong> — Creative Technologist and Founder of <strong>CivilSathi</strong>. I build high-converting concept websites, Play Store SaaS products, 3D BIM architectural renders, automated video pipelines, and original sound design.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#lab" class="btn btn-gold">Launch Live Websites Lab</a>
-          <a href="#contact" class="btn btn-ghost">Book a Brief</a>
-        </div>
-
-        <div class="hero-strip">
-          <div class="hs-item">
-            <span class="mono-k">01</span>
-            <div><strong>4 Live Web Concepts</strong><small>Real estate &amp; builder demos</small></div>
+      <div class="container hero-grid">
+        <div class="hero-copy-col">
+          <div class="hero-status">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>NIT Hamirpur &rsquo;27 &middot; Available &middot; <time id="istClock">IN</time></span>
           </div>
-          <div class="hs-item">
-            <span class="mono-k">02</span>
-            <div><strong>CivilSathi SaaS</strong><small>Published on Google Play</small></div>
+
+          <h1>
+            Engineering structure,<br />
+            crafting <em>digital worlds.</em>
+          </h1>
+
+          <p class="hero-lead">
+            I&rsquo;m <strong>Vedant Tiwari</strong> — Creative Technologist and Founder of <strong>CivilSathi</strong>. I build fast, high-converting concept websites, Play Store SaaS products, 3D BIM visualizations, automated video pipelines, and original sound design.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#lab" class="btn btn-gold">Launch Live Lab ↓</a>
+            <button type="button" class="btn btn-ghost" id="copyEmailHero">
+              <span id="copyEmailLabel">Copy Email</span>
+            </button>
           </div>
-          <div class="hs-item">
-            <span class="mono-k">03</span>
-            <div><strong>16 BIM &amp; 3D Renders</strong><small>Revit &amp; Twinmotion showcase</small></div>
-          </div>
-          <div class="hs-item">
-            <span class="mono-k">04</span>
-            <div><strong>prodbyeviloid Audio</strong><small>3 Spotify tracks &middot; Automation</small></div>
+
+          <div class="hero-meta-row">
+            <span><strong>4</strong> Live Concept Sites</span>
+            <i aria-hidden="true"></i>
+            <span><strong>1</strong> Play Store SaaS</span>
+            <i aria-hidden="true"></i>
+            <span><strong>16</strong> BIM Renders</span>
+            <i aria-hidden="true"></i>
+            <span><strong>3</strong> Spotify Releases</span>
           </div>
         </div>
+
+        <!-- Instant Lightweight Hero Showcase Deck (60KB WebP, 0 iframes!) -->
+        <aside class="hero-deck ticks" aria-label="Featured showcase preview">
+          <div class="deck-top">
+            <span class="mono-tag gold" id="deckIndex">FEATURED · 01 / 04</span>
+            <span class="mono-tag" id="deckTag">DARK LUXURY</span>
+          </div>
+          <a href="#lab" class="deck-media" id="deckLink">
+            <img
+              id="deckImg"
+              src="./assets/demo-monolith.webp"
+              alt="Bhoomi Monolith dark architectural high-rise concept preview"
+              width="960"
+              height="540"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <span class="deck-overlay-pill">Inspect Concept ↓</span>
+          </a>
+          <div class="deck-foot">
+            <div>
+              <strong id="deckTitle">Bhoomi Monolith</strong>
+              <small id="deckSub">SVG Floor Plans &middot; Plot Matrix</small>
+            </div>
+            <div class="deck-dots" role="tablist" aria-label="Switch featured preview" id="deckDots"></div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- Discipline Marquee -->
+    <!-- Lightweight Pure-CSS Marquee -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <span>Real Estate Web Funnels</span><i class="sep">✦</i>
@@ -112,56 +165,75 @@
       </div>
     </div>
 
-    <!-- Interactive Live Websites Lab -->
+    <!-- Live Websites Lab (Click-to-Load Facade Pattern!) -->
     <section class="section" id="lab">
       <div class="container">
         <div class="sec-head reveal">
           <div>
-            <span class="eyebrow">Interactive Showcase · Concept Builds</span>
+            <span class="eyebrow">Interactive Showcase · Zero Initial Bloat</span>
             <h2>Live Websites <em>Lab.</em></h2>
           </div>
-          <p class="sec-copy">Four distinct, GitHub Pages–hosted concept websites built for real estate developers, civil contractors, and hill-villa brands. Switch sites and test Desktop / Mobile layouts right here.</p>
+          <p class="sec-copy">Four GitHub Pages concept builds shown as instant WebP posters first so this page loads fast on 4G. Click <strong>Interact Live</strong> anytime to mount the real live site.</p>
         </div>
 
         <div class="lab-tabs reveal" id="labTabs" role="tablist" aria-label="Live concept websites"></div>
 
-        <div class="browser-shell reveal">
+        <div class="browser-shell ticks reveal">
           <div class="browser-bar">
-            <div class="b-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
+            <div class="b-dots" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="b-url">
               <span class="b-lock" aria-hidden="true">●</span>
-              <span id="labUrlText">https://gvergdxgfv.github.io/aurelia-estates-concept/</span>
+              <span id="labUrlText">https://gvergdxgfv.github.io/bhoomi-monolith-concept/</span>
             </div>
             <div class="b-controls">
-              <button class="vp-btn active" data-vp="desktop" type="button" title="Desktop preview">Desktop</button>
-              <button class="vp-btn" data-vp="tablet" type="button" title="Tablet preview">768px</button>
-              <button class="vp-btn" data-vp="mobile" type="button" title="Mobile preview">390px</button>
-              <button class="vp-btn" id="labReload" type="button" title="Reload iframe">↻</button>
-              <a class="vp-open" id="labOpenLink" href="https://gvergdxgfv.github.io/aurelia-estates-concept/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+              <button type="button" class="vp-btn mode-btn" id="labModeToggle" title="Toggle instant poster or live iframe">Interact Live</button>
+              <button class="vp-btn active" data-vp="desktop" type="button">Desktop</button>
+              <button class="vp-btn" data-vp="tablet" type="button">768px</button>
+              <button class="vp-btn" data-vp="mobile" type="button">390px</button>
+              <a class="vp-open" id="labOpenLink" href="https://gvergdxgfv.github.io/bhoomi-monolith-concept/" target="_blank" rel="noopener noreferrer">Open ↗</a>
             </div>
           </div>
 
           <div class="browser-stage" id="browserStage">
             <div class="iframe-wrap" id="iframeWrap">
-              <div class="iframe-loader" id="iframeLoader">
-                <span class="spinner"></span>
-                <span>Loading live GitHub Pages preview…</span>
+              <!-- Instant lightweight poster facade -->
+              <div class="lab-poster" id="labPoster">
+                <img
+                  id="labPosterImg"
+                  src="./assets/demo-monolith.webp"
+                  alt="Preview poster of selected real estate concept website"
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="lab-poster-scrim">
+                  <div class="poster-actions">
+                    <button type="button" class="btn btn-gold" id="launchIframeBtn">▶ Load Interactive Preview</button>
+                    <a class="btn btn-ghost" id="posterOpenLink" href="https://gvergdxgfv.github.io/bhoomi-monolith-concept/" target="_blank" rel="noopener noreferrer">Open Fullscreen ↗</a>
+                  </div>
+                  <small>Click-to-load keeps initial page fast &middot; Live GitHub Pages site</small>
+                </div>
               </div>
-              <iframe id="labIframe" title="Live website preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+              <!-- Mounted ONLY on click -->
+              <div class="iframe-loader hidden" id="iframeLoader">
+                <span class="spinner"></span>
+                <span>Connecting to GitHub Pages…</span>
+              </div>
+              <div id="iframeSlot"></div>
             </div>
           </div>
 
           <div class="browser-meta">
             <div>
-              <strong id="labTitle">Aurelia Estates Concept</strong>
+              <strong id="labTitle">Bhoomi Monolith — Dark High-Rise &amp; Plot Matrix</strong>
               <p id="labDesc"></p>
             </div>
             <div class="lab-tags" id="labTags"></div>
           </div>
         </div>
-        <p class="lab-disclaimer">All four sites above are clearly labeled <strong>fictional concept demos</strong> built to demonstrate UX, interactive tools, and conversion craft for client pitches.</p>
+        <p class="lab-disclaimer">All four sites above are clearly labeled <strong>fictional concept demos</strong> crafted to showcase UX, interactive calculators, and conversion craft.</p>
       </div>
     </section>
 
@@ -173,14 +245,21 @@
             <span class="eyebrow">Shipped Products &amp; Open Repositories</span>
             <h2>Selected <em>Engineering.</em></h2>
           </div>
-          <p class="sec-copy">Real software, automation scripts, and interactive builds shipped across Google Play, GitHub, and itch.io.</p>
+          <p class="sec-copy">Real software, automation pipelines, and playable builds shipped across Google Play, GitHub, and itch.io.</p>
         </div>
 
         <div class="work-bento">
-          <!-- CivilSathi Featured -->
-          <article class="glass-card work-card work-featured reveal">
+          <!-- CivilSathi Featured (41KB cropped WebP!) -->
+          <article class="glass-card ticks work-card work-featured reveal">
             <div class="work-media playstore-frame">
-              <img src="./assets/civilsathi_preview.png" alt="CivilSathi: Site Manager app listing on Google Play" loading="lazy" />
+              <img
+                src="./assets/civilsathi.webp"
+                alt="CivilSathi: Site Manager app listing on Google Play"
+                width="840"
+                height="640"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="work-body">
               <div class="work-top">
@@ -188,7 +267,7 @@
                 <span class="status-pill">Live on Google Play</span>
               </div>
               <h3>CivilSathi — Site Manager</h3>
-              <p>A construction management platform built to solve real site pain: crew attendance tracking, one-click automated PDF wage &amp; material reports, and real-time Telegram alerts for site supervisors.</p>
+              <p>Construction management platform built to solve real site pain: crew attendance tracking, one-click automated PDF wage &amp; material reports, and real-time Telegram alerts for supervisors.</p>
               <div class="chip-row">
                 <span>Flutter</span><span>PDF Engine</span><span>Telegram Alerts</span><span>Construction Tech</span>
               </div>
@@ -198,15 +277,23 @@
             </div>
           </article>
 
-          <!-- Auto-Reel & Music Pipeline -->
-          <article class="glass-card work-card reveal">
+          <!-- Auto-Reel & Music Pipeline (0KB CSS terminal schematic) -->
+          <article class="glass-card work-card work-stack reveal">
+            <div class="mini-terminal" aria-hidden="true">
+              <div class="mt-head"><i></i><i></i><i></i><span>prodbyeviloid / pipeline</span></div>
+              <div class="mt-body">
+                <span><b>$</b> ffmpeg -i beat.wav -vf visualizer ...</span>
+                <span><em class="ok">✓</em> cinematic_reel.mp4 rendered</span>
+                <span><em class="ok">✓</em> telegram alert → ig/yt upload queued</span>
+              </div>
+            </div>
             <div class="work-body">
               <div class="work-top">
                 <span class="mono-tag gold">AUTOMATION · PYTHON</span>
                 <span class="status-pill muted-pill">Public Repo</span>
               </div>
               <h3>Auto-Reel &amp; Music Pipeline</h3>
-              <p>End-to-end content automation suite (<code>prodbyeviloid</code>): FFmpeg cinematic video assembler, reactive audio visualizers, Telegram bot control, and standalone Instagram / YouTube upload workflows.</p>
+              <p>End-to-end content automation suite (<code>prodbyeviloid</code>): FFmpeg cinematic video assembler, audio visualizers, Telegram bot control, and standalone Instagram / YouTube upload workflows.</p>
               <div class="chip-row">
                 <span>Python</span><span>FFmpeg</span><span>Telegram Bot</span><span>Media Automation</span>
               </div>
@@ -216,8 +303,15 @@
             </div>
           </article>
 
-          <!-- Antigravity Book Generator -->
-          <article class="glass-card work-card reveal">
+          <!-- Antigravity Book Generator (0KB CSS pipeline diagram) -->
+          <article class="glass-card work-card work-stack reveal">
+            <div class="mini-flow" aria-hidden="true">
+              <span class="mf-node">.DOCX</span>
+              <span class="mf-arrow">→</span>
+              <span class="mf-node accent">JSON + IMG</span>
+              <span class="mf-arrow">→</span>
+              <span class="mf-node">InDesign .JSX</span>
+            </div>
             <div class="work-body">
               <div class="work-top">
                 <span class="mono-tag gold">TOOLING · JS &amp; PYTHON</span>
@@ -234,10 +328,17 @@
             </div>
           </article>
 
-          <!-- ChittiTheGame -->
-          <article class="glass-card work-card work-wide reveal">
+          <!-- ChittiTheGame (35KB local WebP!) -->
+          <article class="glass-card ticks work-card work-wide reveal">
             <div class="work-media game-media">
-              <img src="https://img.itch.zone/aW1nLzI1MDQwNjI2LnBuZw==/original/Q2QPtQ.png" alt="ChittiTheGame third-person 3D fighter cover art" loading="lazy" />
+              <img
+                src="./assets/chitti.webp"
+                alt="ChittiTheGame third-person 3D fighter gameplay screenshot"
+                width="760"
+                height="425"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="work-body">
               <div class="work-top">
@@ -260,7 +361,7 @@
       </div>
     </section>
 
-    <!-- 3D BIM & Architecture Gallery -->
+    <!-- 3D BIM & Visualization Gallery (Local tiny WebP thumbs + 1400px Lightbox) -->
     <section class="section" id="bim">
       <div class="container">
         <div class="sec-head reveal">
@@ -268,7 +369,7 @@
             <span class="eyebrow">Revit · AutoCAD · Twinmotion</span>
             <h2>3D BIM &amp; <em>Visualization.</em></h2>
           </div>
-          <p class="sec-copy">Architectural renders and BIM visualizations from my Behance portfolio. Click any plate to inspect fullscreen with keyboard navigation (<code>←</code> <code>→</code> <code>Esc</code>).</p>
+          <p class="sec-copy">First 8 plates load as lightweight local WebP thumbnails; click any render to open the high-res plate in fullscreen Lightbox (<code>←</code> <code>→</code> <code>Esc</code>).</p>
         </div>
 
         <div class="bim-grid" id="bimGrid"></div>
@@ -280,7 +381,7 @@
       </div>
     </section>
 
-    <!-- Sound Design & Music Vault -->
+    <!-- Sound Design & Music Vault (Click-to-Load Spotify Facade!) -->
     <section class="section" id="audio">
       <div class="container">
         <div class="sec-head reveal">
@@ -288,15 +389,13 @@
             <span class="eyebrow">prodbyeviloid · FL Studio</span>
             <h2>Sound Design &amp; <em>Music Vault.</em></h2>
           </div>
-          <p class="sec-copy">Original instrumentals, mixing, and soundscapes across Trap, Hip-Hop, Electronic, and R&amp;B — directly useful for high-retention reels, ads, and brand films.</p>
+          <p class="sec-copy">Original releases across Trap, Hip-Hop, Electronic &amp; R&amp;B. Click any track to mount its Spotify player on demand — keeping page load instant.</p>
         </div>
 
-        <div class="glass-card audio-shell reveal">
+        <div class="glass-card ticks audio-shell reveal">
           <div class="audio-head">
             <div class="audio-id">
-              <div class="eq-bars" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span>
-              </div>
+              <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
               <div>
                 <strong>prodbyeviloid</strong>
                 <small>Original Releases &middot; Mixing &amp; Mastering</small>
@@ -304,7 +403,7 @@
             </div>
             <a href="https://www.instagram.com/prodbyeviloid" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">@prodbyeviloid ↗</a>
           </div>
-          <div class="spotify-grid" id="spotifyGrid"></div>
+          <div class="audio-grid" id="audioGrid"></div>
         </div>
       </div>
     </section>
@@ -317,32 +416,32 @@
             <span class="eyebrow">How We Can Work Together</span>
             <h2>Services &amp; <em>Capabilities.</em></h2>
           </div>
-          <p class="sec-copy">Built specifically for real estate developers, civil contractors, founders, and creators who want speed, taste, and technical execution under one roof.</p>
+          <p class="sec-copy">Built for real estate developers, civil contractors, founders, and creators who want taste, speed, and technical craft under one roof.</p>
         </div>
 
         <div class="services-grid">
           <article class="glass-card svc-card reveal">
             <span class="svc-num">01</span>
             <h3>Websites &amp; Lead Funnels</h3>
-            <p>Custom mobile-first landing pages, interactive calculators, plot matrices, and GitHub Pages / Vercel deployments designed to convert inquiries.</p>
+            <p>Custom mobile-first landing pages, interactive calculators, plot matrices &amp; blazing-fast static deployments built to convert.</p>
             <span class="svc-meta">Concept → Live Deployment</span>
           </article>
           <article class="glass-card svc-card reveal">
             <span class="svc-num">02</span>
             <h3>Reels &amp; Sound Design</h3>
-            <p>High-retention vertical videos combining Premiere Pro / AE edits, cinematic pacing, voiceovers, and custom mixed sound beds.</p>
+            <p>High-retention vertical videos combining Premiere Pro / AE edits, cinematic pacing, voiceovers &amp; custom mixed sound beds.</p>
             <span class="svc-meta">Editing + Original Audio</span>
           </article>
           <article class="glass-card svc-card reveal">
             <span class="svc-num">03</span>
             <h3>3D Elevations &amp; BIM</h3>
-            <p>Exterior renders, walkthroughs, and sustainable design models built in Revit, AutoCAD, and Twinmotion.</p>
+            <p>Exterior renders, walkthroughs &amp; sustainable design models crafted in Revit, AutoCAD &amp; Twinmotion.</p>
             <span class="svc-meta">Visualization &amp; Modeling</span>
           </article>
           <article class="glass-card svc-card reveal">
             <span class="svc-num">04</span>
             <h3>AI &amp; Workflow Automation</h3>
-            <p>Python / FFmpeg batch pipelines, Telegram notification bots, document converters, and repeatable content engines.</p>
+            <p>Python / FFmpeg batch pipelines, Telegram notification bots, document converters &amp; repeatable content engines.</p>
             <span class="svc-meta">Custom Tooling &amp; Bots</span>
           </article>
         </div>
@@ -402,16 +501,15 @@
         <div class="reveal">
           <span class="eyebrow">Direct Collaboration</span>
           <h2>Let&rsquo;s build something <em>unforgettable.</em></h2>
-          <p class="sec-copy">Pick a service scope, add a quick note, and either copy the formatted brief for WhatsApp/DM or launch an email straight to my inbox.</p>
-          <div class="direct-box">
+          <p class="sec-copy">Pick a service scope, add a quick note, and copy the formatted brief for WhatsApp/DM or launch an email straight to my inbox.</p>
+          <div class="direct-box ticks">
             <span class="mono-tag">DIRECT EMAIL</span>
             <a href="mailto:vannyapeehu@gmail.com" class="email-link">vannyapeehu@gmail.com</a>
-            <div class="direct-links">
-              <a href="https://www.linkedin.com/in/vedant-tiwari-3104ba262/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <span>&middot;</span>
-              <a href="https://github.com/gvergdxgfv" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <span>&middot;</span>
-              <a href="https://www.instagram.com/prodbyeviloid" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <div class="direct-actions">
+              <button type="button" class="btn btn-outline-subtle btn-sm" id="copyEmailContact">Copy Email</button>
+              <a href="https://www.linkedin.com/in/vedant-tiwari-3104ba262/" target="_blank" rel="noopener noreferrer" class="dir-link">LinkedIn ↗</a>
+              <a href="https://github.com/gvergdxgfv" target="_blank" rel="noopener noreferrer" class="dir-link">GitHub ↗</a>
+              <a href="https://www.instagram.com/prodbyeviloid" target="_blank" rel="noopener noreferrer" class="dir-link">Instagram ↗</a>
             </div>
           </div>
         </div>
@@ -468,7 +566,7 @@
     <div class="container footer-inner">
       <div>
         <strong>VEDANT TIWARI</strong>
-        <p>Built on vanilla HTML, CSS &amp; JS — zero bloat, hosted on GitHub Pages. Real estate showcases inside the Live Lab are fictional concept demos.</p>
+        <p>Vanilla HTML, CSS &amp; JS &middot; WebP &amp; click-to-load facades for instant 4G loading. Real estate showcase sites inside the Live Lab are fictional concept demos.</p>
       </div>
       <div class="footer-links">
         <a href="https://portfolio-phi-henna-74.vercel.app" target="_blank" rel="noopener noreferrer">Legacy Next.js Archive ↗</a>
@@ -491,6 +589,21 @@
     <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next image">›</button>
   </div>
 
-  <script src="./app.js"></script>
+  <!-- Quick-Jump Command Palette (Ctrl+K / ⌘K) -->
+  <div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick jump palette" hidden>
+    <div class="cmd-box">
+      <div class="cmd-input-row">
+        <span class="mono-tag gold">⌘K</span>
+        <input type="text" id="cmdInput" placeholder="Jump to section, live demo, or link…" autocomplete="off" />
+        <button type="button" class="cmd-esc" id="cmdClose">ESC</button>
+      </div>
+      <ul class="cmd-list" id="cmdList"></ul>
+    </div>
+  </div>
+
+  <!-- Lightweight Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
 </body>
 </html>
