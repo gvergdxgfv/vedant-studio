@@ -189,15 +189,25 @@
             </div>
             <div class="b-controls">
               <button type="button" class="vp-btn mode-btn" id="labModeToggle" title="Toggle instant poster or live iframe">Interact Live</button>
-              <button class="vp-btn active" data-vp="desktop" type="button">Desktop</button>
-              <button class="vp-btn" data-vp="tablet" type="button">768px</button>
-              <button class="vp-btn" data-vp="mobile" type="button">390px</button>
+              <button class="vp-btn vp-size active" data-vp="desktop" type="button">Desktop</button>
+              <button class="vp-btn vp-size" data-vp="tablet" type="button">768px</button>
+              <button class="vp-btn vp-size" data-vp="mobile" type="button">390px</button>
               <a class="vp-open" id="labOpenLink" href="https://gvergdxgfv.github.io/bhoomi-monolith-concept/" target="_blank" rel="noopener noreferrer">Open ↗</a>
             </div>
           </div>
 
+          <div class="lab-fallback-bar" id="labFallbackBar" hidden>
+            <span>Live GitHub Pages preview mounted</span>
+            <a id="labFallbackLink" href="https://gvergdxgfv.github.io/bhoomi-monolith-concept/" target="_blank" rel="noopener noreferrer">Blank in this viewer? Open live site directly ↗</a>
+          </div>
+
           <div class="browser-stage" id="browserStage">
             <div class="iframe-wrap" id="iframeWrap">
+              <div class="phone-chrome phone-top" aria-hidden="true">
+                <span class="ph-time">9:41</span>
+                <span class="ph-island"></span>
+                <span class="ph-icons"><i></i><i></i><i></i></span>
+              </div>
               <!-- Instant lightweight poster facade -->
               <div class="lab-poster" id="labPoster">
                 <img
@@ -224,6 +234,7 @@
                 <span>Connecting to GitHub Pages…</span>
               </div>
               <div id="iframeSlot"></div>
+              <div class="phone-chrome phone-bottom" aria-hidden="true"><span></span></div>
             </div>
           </div>
 

@@ -231,26 +231,43 @@ const iframeWrap = document.getElementById("iframeWrap");
 const browserStage = document.getElementById("browserStage");
 const labModeToggle = document.getElementById("labModeToggle");
 
+const labFallbackBar = document.getElementById("labFallbackBar");
+const labFallbackLink = document.getElementById("labFallbackLink");
 let currentSite = LIVE_SITES[0];
 let liveMode = false;
+let loadTimer;
 
 function mountIframe(site) {
   liveMode = true;
+  clearTimeout(loadTimer);
+  browserStage.classList.add("is-live");
   labPoster.classList.add("hidden");
   iframeLoader.classList.remove("hidden");
+  labFallbackBar.hidden = false;
+  labFallbackLink.href = site.url;
   labModeToggle.textContent = "Live ✓ · Poster";
   labModeToggle.classList.add("live");
   iframeSlot.innerHTML = "";
   const iframe = document.createElement("iframe");
   iframe.title = `${site.name} live interactive website`;
-  iframe.referrerPolicy = "no-referrer-when-downgrade";
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
   iframe.src = site.url;
-  iframe.addEventListener("load", () => iframeLoader.classList.add("hidden"));
+  iframe.addEventListener("load", () => {
+    clearTimeout(loadTimer);
+    iframeLoader.classList.add("hidden");
+  });
+  // Never trap visitors in an infinite spinner if an embedded viewer blocks framing
+  loadTimer = setTimeout(() => {
+    iframeLoader.classList.add("hidden");
+  }, 5500);
   iframeSlot.appendChild(iframe);
 }
 
 function showPoster() {
   liveMode = false;
+  clearTimeout(loadTimer);
+  browserStage.classList.remove("is-live");
+  labFallbackBar.hidden = true;
   iframeSlot.innerHTML = "";
   iframeLoader.classList.add("hidden");
   labPoster.classList.remove("hidden");
@@ -268,6 +285,7 @@ function selectSite(site, keepLive = liveMode) {
   document.getElementById("labUrlText").textContent = site.url;
   document.getElementById("labOpenLink").href = site.url;
   document.getElementById("posterOpenLink").href = site.url;
+  labFallbackLink.href = site.url;
   document.getElementById("labTitle").textContent = `${site.name} — ${site.subtitle}`;
   document.getElementById("labDesc").textContent = site.desc;
   document.getElementById("labTags").innerHTML = site.tags.map((t) => `<span>${t}</span>`).join("");
@@ -296,15 +314,15 @@ document.querySelectorAll(".vp-btn[data-vp]").forEach((btn) =>
     document.querySelectorAll(".vp-btn[data-vp]").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     const vp = btn.dataset.vp;
+    browserStage.classList.remove("framed", "mode-tablet", "mode-mobile");
     if (vp === "desktop") {
-      browserStage.classList.remove("framed");
       iframeWrap.style.width = "100%";
     } else if (vp === "tablet") {
-      browserStage.classList.add("framed");
-      iframeWrap.style.width = "min(768px, 100%)";
+      browserStage.classList.add("framed", "mode-tablet");
+      iframeWrap.style.width = "min(784px, 100%)";
     } else {
-      browserStage.classList.add("framed");
-      iframeWrap.style.width = "min(390px, 100%)";
+      browserStage.classList.add("framed", "mode-mobile");
+      iframeWrap.style.width = "min(410px, 100%)";
     }
   })
 );
